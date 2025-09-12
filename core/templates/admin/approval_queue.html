@@ -1,0 +1,45 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+  <h1>Approval Queue</h1>
+
+  {% if pending %}
+    <table style="border-collapse: collapse; width: 100%; margin-top: 20px;">
+      <thead>
+        <tr>
+          <th style="padding:8px; border:1px solid #ccc;">ID</th>
+          <th style="padding:8px; border:1px solid #ccc;">Email</th>
+          <th style="padding:8px; border:1px solid #ccc;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in pending %}
+          <tr>
+            <td style="padding:8px; border:1px solid #ccc;">{{ item.id }}</td>
+            <td style="padding:8px; border:1px solid #ccc;">{{ item.text }}</td>
+            <td style="padding:8px; border:1px solid #ccc;">
+              <!-- زر approve -->
+              <form method="post" action="{% url 'approval_decide' item.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" name="decision" value="approve" class="button">
+                  Approve
+                </button>
+              </form>
+
+              <!-- زر reject -->
+              <form method="post" action="{% url 'approval_decide' item.id %}" style="display:inline; margin-left:5px;">
+                {% csrf_token %}
+                <button type="submit" name="decision" value="reject" class="deletelink">
+                  Reject
+                </button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No pending requests.</p>
+  {% endif %}
+{% endblock %}
