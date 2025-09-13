@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 from corsheaders.defaults import default_headers
 from datetime import timedelta
 from pathlib import Path
+import dj_database_url
 import os
 
 SIMPLE_JWT = {
@@ -102,15 +103,9 @@ ASGI_APPLICATION = 'Classroom_Booking.asgi.application'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'classSet',
-        'USER': '',
-        'PASSWORD': '',
-        'HOST': '',
-        'PORT': '',
-
-    }
+    'default': dj_database_url.config(
+        default=os.environ.get("DATABASE_URL")
+    )
 }
 
 
