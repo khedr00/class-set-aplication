@@ -5,6 +5,8 @@ Django settings for Classroom_Booking project.
 from corsheaders.defaults import default_headers
 from datetime import timedelta
 from pathlib import Path
+
+from dotenv import load_dotenv
 import dj_database_url
 import os
 
@@ -98,6 +100,7 @@ ASGI_APPLICATION = 'Classroom_Booking.asgi.application'
 # ==========================
 # DATABASE
 # ==========================
+load_dotenv()
 DATABASES = {
     'default': dj_database_url.config(
         default=os.environ.get("DATABASE_URL")
